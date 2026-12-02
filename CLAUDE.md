@@ -12,19 +12,13 @@ AI 가 「내면의 기가채드」 말투로 심리학 · 철학 관점의 답�
 
 스택: Next.js 16.4(App Router · Turbopack) · React 19.3 · TypeScript 5.9 · Tailwind CSS 4 · pnpm · Vercel · Gemini API(무료 등급).
 
-## 지금 상태 — 아직 세팅하지 않은 것
+## 지금 상태 — 남은 세팅
 
-저장소는 `create-next-app` 직후 상태다. 아래 규칙 중 이 목록에 걸린 것은 **세팅한 뒤부터** 강제된다.
-세팅하면 이 목록에서 지운다. 없는 명령 · 검사를 돌렸다고 보고하지 않는다.
+초기 세팅(src 구조 · Prettier · FSD 경계 검사 · Vitest · Playwright · 타입 검사 · 환경변수 스키마 · Pretendard · CI)은 끝났다.
+남은 것은 아래뿐이다. 끝내면 이 목록에서 지운다. 없는 명령 · 검사를 돌렸다고 보고하지 않는다.
 
-- [ ] `eslint-plugin-boundaries` 로 FSD 경계 검사
-- [ ] Vitest + Testing Library + jsdom, Playwright
-- [ ] Prettier([.prettierrc.json](.prettierrc.json)), `@/shared/lib/cx`
-- [ ] package.json 스크립트: `test` · `test:watch` · `test:e2e` · `typecheck`
-- [ ] `shared/config` 의 zod 환경변수 스키마 + [.env.example](.env.example)
-- [ ] Pretendard 폰트 파일(`src/shared/assets/fonts/pretendard`) — 지금은 설치된 글꼴 → 시스템 글꼴로 대신 보인다
-- [ ] 기본 페이지(`src/app/page.tsx`)를 걷어내면서 `globals.css` 의 임시 별칭(`--color-background` · `--color-foreground`)을 지우고 Tailwind 기본 색을 끈다(`--color-*: initial`)
-- [ ] Vercel 프로젝트 연결(`main` → Production, `dev` → Preview), GitHub Actions CI
+- [ ] 기본 페이지(`src/app/page.tsx` · `public/*.svg`)를 `ONB-01` 로 바꾸면서 `globals.css` 의 임시 별칭(`--color-background` · `--color-foreground`)을 지우고 Tailwind 기본 색을 끈다(`--color-*: initial`)
+- [ ] Vercel 환경변수 `GEMINI_API_KEY`(Production · Preview) — 대화 기능을 붙일 때
 
 ## 🔴 기획 기준
 
@@ -108,7 +102,7 @@ AI 가 「내면의 기가채드」 말투로 심리학 · 철학 관점의 답�
 - 답변이 써지는 동안 사용자가 위로 스크롤했으면 자동 스크롤을 멈춘다. 화면이 사용자 의지와 상관없이 튀지 않게 한다.
 - 누르는 것 44px 이상, 입력칸 글자 16px 이상(iOS 확대 방지). `prefers-reduced-motion` 을 따른다.
 - 배치만 다르면 CSS(`md:` · `lg:`)로 한다. 같은 내용을 폭마다 두 번 그려 숨기지 않는다(숨긴 쪽도 테스트 · 화면 낭독기에 잡힌다).
-- 🔴 **확인**: 화면을 고치면 아래 기기에서 스크린샷으로 넘침 · 잘림 · 겹침이 없는지 본다(Playwright 를 세팅하면 같은 목록으로 돈다).
+- 🔴 **확인**: 화면을 고치면 아래 기기에서 스크린샷으로 넘침 · 잘림 · 겹침이 없는지 본다(`pnpm test:e2e` 가 같은 목록으로 돈다 — [playwright.config.ts](playwright.config.ts)).
 
   | 이름                 | 크기     |
   | -------------------- | -------- |
@@ -134,8 +128,9 @@ app → views → widgets → features → entities → shared
 - `widgets` 는 cross-feature 합성 UI 가 실제로 필요해질 때까지 도입하지 않는다.
 - 여러 feature 가 같이 쓰는 도메인 규칙(위기 판단, 대화 제한 등)은 순수 함수로 `entities` 에 둔다.
 
-**경계는 `pnpm lint` 가 강제한다**(`eslint-plugin-boundaries`, 세팅 후). 위반하면 린트가 실패한다.
-`src/` 바로 아래에 파일을 두면 어느 레이어에도 속하지 않아 검사되지 않는다 — 두지 않는다.
+**경계는 `pnpm lint` 가 강제한다**(`eslint-plugin-boundaries`, [eslint.config.mjs](eslint.config.mjs)). 위반하면 린트가 실패한다.
+`src/` 바로 아래나 레이어 밖에 파일을 두면 `boundaries/no-unknown-files` 에 걸린다 — 두지 않는다.
+`proxy.ts` 처럼 Next.js 가 `src/` 바로 아래를 요구하는 파일이 필요해지면 `boundaries/files` 로 분류해 예외를 둔다.
 
 ### 이 프로젝트에서 무엇을 어디에 두나
 
@@ -182,7 +177,7 @@ features/<name>/
 
 ### 🔴 렌더링 · 배포 — Vercel
 
-- Vercel 에서 서버와 함께 돈다. `main` → 운영(Production), `dev` → 미리보기(Preview). (연결 전 — 위 체크리스트)
+- Vercel 에서 서버와 함께 돈다. `main` → 운영(Production), `dev` → 미리보기(Preview). 푸시하면 Vercel 이 자동으로 배포한다.
 - Server Component 가 기본이다. **`"use client"` 는 필요한 곳에만, 가능한 한 잎(leaf)에 가깝게** 붙인다.
 - 대화는 Route Handler 가 **요청마다** 스트리밍으로 답한다. 🔴 사용자 대화가 들어간 응답 · 데이터는 절대 캐시하지 않는다.
 - `next.config.ts` 에 `cacheComponents` · `partialPrefetching` 이 켜져 있다(16.4 `create-next-app` 기본값). 캐시(`use cache` 등)를
@@ -224,7 +219,7 @@ features/<name>/
 
 ## TDD — 이 프로젝트의 기본
 
-**테스트를 먼저 쓴다.** 순서가 규칙이다. (도구는 위 체크리스트에서 세팅한다)
+**테스트를 먼저 쓴다.** 순서가 규칙이다.
 
 1. **빨강** — 기대 동작을 표현하는 테스트를 먼저 쓴다. 이 시점에 실패해야 한다.
 2. **초록** — 통과시키는 **최소한의** 구현을 쓴다.
@@ -257,12 +252,11 @@ features/<name>/
 pnpm dev         # 개발 서버
 pnpm build       # 운영 빌드
 pnpm start       # 운영 빌드 실행
-pnpm lint        # ESLint (+ FSD 경계 검사, 세팅 후)
-
-# 세팅 후 생길 명령
+pnpm lint        # ESLint + FSD 경계 검사
+pnpm format      # Prettier 로 정리(format:check 는 검사만)
 pnpm test        # Vitest 1회 실행
 pnpm test:watch  # watch 모드
-pnpm test:e2e    # Playwright — 기기 5종
+pnpm test:e2e    # Playwright — 운영 빌드를 :3100 에 띄워 기기 5종(설치된 Chrome 사용)
 pnpm typecheck   # next typegen(라우트 타입) + tsc --noEmit
 ```
 
@@ -273,14 +267,14 @@ pnpm typecheck   # next typegen(라우트 타입) + tsc --noEmit
 
 1. `pnpm test` 통과
 2. `pnpm typecheck` 통과
-3. `pnpm lint` 통과 (FSD 경계 위반 0)
+3. `pnpm lint` · `pnpm format:check` 통과 (FSD 경계 위반 0)
 4. 화면 · 대화 흐름을 건드렸으면 `pnpm test:e2e` 통과
 5. 화면을 바꿨으면 위 「지원 기기」 목록에서 스크린샷 확인
 6. 시스템 프롬프트를 바꿨으면 PLAN 6.3 예시 · 위기 문장으로 직접 돌려 본 결과 보고
 7. 결정이 바뀌었으면 PLAN.md, 토큰 · 부품을 바꿨으면 DESIGN_SYSTEM.md 갱신
 8. **카테고리별로 파편화하여** 커밋
 
-(세팅 전이면 할 수 있는 것까지 하고, 못 한 단계는 못 했다고 보고한다.)
+못 한 단계가 있으면 못 했다고 보고한다. CI([.github/workflows/ci.yml](.github/workflows/ci.yml))가 `dev` · `main` 푸시와 PR 마다 1–4 를 다시 돌린다.
 
 ---
 
@@ -302,7 +296,7 @@ pnpm typecheck   # next typegen(라우트 타입) + tsc --noEmit
 
 ## 코딩 스타일
 
-- TypeScript strict, React 19. 포매팅은 Prettier(세팅 후: 작은따옴표 · 100자 · trailing comma · Tailwind 클래스 정렬).
+- TypeScript strict, React 19. 포매팅은 Prettier([.prettierrc.json](.prettierrc.json): 작은따옴표 · 100자 · trailing comma · Tailwind 클래스 정렬).
 - 컴포넌트는 default export, 그 외는 named export.
 - 컴포넌트 파일은 PascalCase, 그 외 ts 파일은 camelCase, 라우트 폴더는 kebab-case.
 - `@/*` path alias 를 쓴다. 슬라이스 외부 import 는 항상 public API 까지만.
@@ -310,8 +304,9 @@ pnpm typecheck   # next typegen(라우트 타입) + tsc --noEmit
 - 의미 없는 숫자를 그대로 두지 않는다(입력 길이, 턴 수, 상담 번호 등은 이름 붙인 상수로).
 - 🔴 스타일은 Tailwind CSS v4 + [디자인 시스템 토큰](docs/DESIGN_SYSTEM.md)(= Figma 변수)으로만 쓴다. 색은 절대 직접 쓰지 않는다.
   한 곳에서만 쓰는 화면 높이 기반 기하 값만 arbitrary 값(`h-[min(168px,21dvh)]`)을 허용한다.
-- 클래스 조건부 결합은 `@/shared/lib/cx` 를 쓴다(만든 뒤).
-- 폰트: UI · 본문은 Pretendard(파일을 직접 둔다, npm 패키지 설치 안 함), 감성 제목 · 인용은 Noto Serif KR(`next/font/google`).
+- 클래스 조건부 결합은 `@/shared/lib` 의 `cx` 를 쓴다.
+- 폰트: UI · 본문은 Pretendard Variable 동적 서브셋(`src/shared/assets/fonts/pretendard`, `globals.css` 에서 불러온다. npm `pretendard` 는 2023년 이후 업데이트가 없어 설치하지 않는다), 감성 제목 · 인용은 Noto Serif KR(`next/font/google`).
+- 새 패키지를 넣을 때 pnpm 의 최소 출시 경과 기간(`minimumReleaseAge`)에 걸리면 예외를 두지 말고 그 전 버전을 쓴다.
 - 🔴 화면 공통 부품을 쓴다(`shared/ui`). 화면마다 따로 만들면 모양과 동작이 다시 갈라진다. 새 부품은 DESIGN_SYSTEM.md 6장에 적는다.
 - 🔴 **앱 화면 문구(버튼 · 안내 · 오류)는 존댓말 `~해요` 체**로, 무엇을 하면 되는지 말한다. 반말은 AI 답변(PLAN 6.1)에만 쓴다.
   상태 안내는 `role="status"`, 오류는 `role="alert"`.

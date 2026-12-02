@@ -129,7 +129,7 @@ Dark 는 기기 설정(`prefers-color-scheme: dark`)을 따른다.
 
 - `--text-*` 는 크기 · 줄 간격 · 자간 · 굵기를 함께 정한다. **글꼴은 따로** 붙인다: 세리프 스타일은 `font-serif text-display`.
 - 글꼴: `--font-sans`(Pretendard → 시스템 한글 글꼴), `--font-serif`(Noto Serif KR, `next/font/google`).
-  Pretendard 파일은 아직 저장소에 없다(CLAUDE.md 체크리스트) — 그 전까지는 설치된 글꼴 · 시스템 글꼴로 보인다.
+  Pretendard 는 Variable 동적 서브셋(`src/shared/assets/fonts/pretendard`)이라 화면에 쓰인 글자 구간만 내려받는다.
 - 입력칸 글자는 16px 이상(iOS 확대 방지) — 입력창은 `text-body-1`.
 
 ## 5. 간격 · 라운드 · 크기 · 그림자

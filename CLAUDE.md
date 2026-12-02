@@ -17,14 +17,13 @@ AI 가 「내면의 기가채드」 말투로 심리학 · 철학 관점의 답�
 저장소는 `create-next-app` 직후 상태다. 아래 규칙 중 이 목록에 걸린 것은 **세팅한 뒤부터** 강제된다.
 세팅하면 이 목록에서 지운다. 없는 명령 · 검사를 돌렸다고 보고하지 않는다.
 
-- [ ] `app/` → `src/app/` 이동, FSD 폴더(`views` · `widgets` · `features` · `entities` · `shared`), tsconfig `@/*` → `./src/*`
 - [ ] `eslint-plugin-boundaries` 로 FSD 경계 검사
 - [ ] Vitest + Testing Library + jsdom, Playwright
 - [ ] Prettier([.prettierrc.json](.prettierrc.json)), `@/shared/lib/cx`
 - [ ] package.json 스크립트: `test` · `test:watch` · `test:e2e` · `typecheck`
 - [ ] `shared/config` 의 zod 환경변수 스키마 + [.env.example](.env.example)
 - [ ] Pretendard 폰트 파일(`src/shared/assets/fonts/pretendard`) — 지금은 설치된 글꼴 → 시스템 글꼴로 대신 보인다
-- [ ] 기본 페이지(`app/page.tsx`)를 걷어내면서 `globals.css` 의 임시 별칭(`--color-background` · `--color-foreground`)을 지우고 Tailwind 기본 색을 끈다(`--color-*: initial`)
+- [ ] 기본 페이지(`src/app/page.tsx`)를 걷어내면서 `globals.css` 의 임시 별칭(`--color-background` · `--color-foreground`)을 지우고 Tailwind 기본 색을 끈다(`--color-*: initial`)
 - [ ] Vercel 프로젝트 연결(`main` → Production, `dev` → Preview), GitHub Actions CI
 
 ## 🔴 기획 기준
@@ -75,8 +74,7 @@ AI 가 「내면의 기가채드」 말투로 심리학 · 철학 관점의 답�
 
 디자인 기준은 Figma 파일 [마음을 위한 김치찌개 · MVP](https://www.figma.com/design/SJDM9eO7q09pGLoqLE8z9U) 다
 (파일 키 `SJDM9eO7q09pGLoqLE8z9U`). **디자인 시스템과 화면은 Figma 를 따르고, 코드를 Figma 에 맞춘다.**
-대응표는 [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), 토큰의 코드 정본은 [app/globals.css](app/globals.css) 의 `@theme`
-(`src/` 로 옮긴 뒤에는 `src/app/globals.css`).
+대응표는 [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), 토큰의 코드 정본은 [src/app/globals.css](src/app/globals.css) 의 `@theme`.
 
 - 페이지 구성: 커버 · 🎨 디자인시스템(ㄴ Foundation · ㄴ Components) · 🗺 IA · ✏️ 와이어프레임 · 📋 화면 설계서(ㄴ 00 화면 목록) · 🖥 MVP 화면.
   지금은 커버와 Foundation(변수 · 텍스트 스타일 · 그림자)만 있다. 컴포넌트 · 화면은 아직 없다.

@@ -7,3 +7,5 @@ pnpm-lock.yaml
 next-env.d.ts
 playwright-report
 test-results
+# 외부에서 받은 폰트 CSS 는 원본 그대로 둔다
+src/shared/assets/fonts

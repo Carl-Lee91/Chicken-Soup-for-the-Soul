@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Pretendard Variable 동적 서브셋(v1.3.9, SIL OFL 1.1) — 화면에 쓰인 글자 구간만 내려받는다 */
+@import '../shared/assets/fonts/pretendard/pretendardvariable-dynamic-subset.css';
 
 /*
  * 디자인 토큰 — Figma 「마음을 위한 김치찌개 · MVP」(SJDM9eO7q09pGLoqLE8z9U) 변수와 1:1.
@@ -83,10 +85,10 @@
   --color-background: var(--color-surface-canvas);
   --color-foreground: var(--color-fg-primary);
 
-  /* 글꼴 — Pretendard 파일은 아직 없다(CLAUDE.md 체크리스트). 그 전까지 설치된 글꼴 → 시스템 한글 글꼴 */
+  /* 글꼴 — UI · 본문 Pretendard Variable, 감성 제목 · 인용 Noto Serif KR */
   --font-sans:
-    'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
-    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
   --font-serif: var(--font-noto-serif-kr), 'Noto Serif KR', serif;
 
   /* Figma Dimension — space/* 는 Tailwind 기본 단위(--spacing: 4px)를 그대로 쓴다 */

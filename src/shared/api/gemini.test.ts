@@ -4,7 +4,11 @@ import { AiError } from './aiError';
 import { createGeminiAdapter } from './gemini';
 import type { GeminiClient } from './gemini';
 
-type Chunk = { text?: string; promptFeedback?: { blockReason?: string }; candidates?: { finishReason?: string }[] };
+type Chunk = {
+  text?: string;
+  promptFeedback?: { blockReason?: string };
+  candidates?: { finishReason?: string }[];
+};
 
 async function* chunks(...items: Chunk[]) {
   for (const item of items) yield item;
@@ -13,7 +17,10 @@ const fail = (status: number) => Object.assign(new Error(`HTTP ${status}`), { st
 
 function client(impl: (model: string) => Promise<AsyncIterable<Chunk>>) {
   const generateContentStream = vi.fn((params: { model: string }) => impl(params.model));
-  return { client: { models: { generateContentStream } } as unknown as GeminiClient, generateContentStream };
+  return {
+    client: { models: { generateContentStream } } as unknown as GeminiClient,
+    generateContentStream,
+  };
 }
 
 async function collect(iter: AsyncIterable<string>) {
@@ -33,7 +40,9 @@ const request = {
 
 describe('createGeminiAdapter', () => {
   it('글 조각을 차례로 흘려보내고, 역할을 Gemini 형식(user/model)으로 바꾼다', async () => {
-    const { client: c, generateContentStream } = client(async () => chunks({ text: '들었어. ' }, { text: '괜찮아.' }));
+    const { client: c, generateContentStream } = client(async () =>
+      chunks({ text: '들었어. ' }, { text: '괜찮아.' }),
+    );
     const adapter = createGeminiAdapter({ apiKey: 'k', models: ['m1'], client: c });
 
     expect(await collect(adapter.streamReply(request))).toBe('들었어. 괜찮아.');
@@ -54,14 +63,16 @@ describe('createGeminiAdapter', () => {
       if (model === 'limited') throw fail(429);
       return chunks({ text: 'ok' });
     });
-    const adapter = createGeminiAdapter({ apiKey: 'k', models: ['busy', 'limited', 'good'], client: c });
+    const adapter = createGeminiAdapter({
+      apiKey: 'k',
+      models: ['busy', 'limited', 'good'],
+      client: c,
+    });
 
     expect(await collect(adapter.streamReply(request))).toBe('ok');
-    expect(generateContentStream.mock.calls.map((call) => (call[0] as { model: string }).model)).toEqual([
-      'busy',
-      'limited',
-      'good',
-    ]);
+    expect(
+      generateContentStream.mock.calls.map((call) => (call[0] as { model: string }).model),
+    ).toEqual(['busy', 'limited', 'good']);
   });
 
   it('모든 모델이 실패하면 마지막 오류 종류로 알린다', async () => {
@@ -70,7 +81,9 @@ describe('createGeminiAdapter', () => {
     });
     const adapter = createGeminiAdapter({ apiKey: 'k', models: ['a', 'b'], client: c });
 
-    await expect(collect(adapter.streamReply(request))).rejects.toMatchObject({ code: 'rate-limit' });
+    await expect(collect(adapter.streamReply(request))).rejects.toMatchObject({
+      code: 'rate-limit',
+    });
   });
 
   it('키 문제(401)는 다른 모델로 넘기지 않는다', async () => {
@@ -79,7 +92,9 @@ describe('createGeminiAdapter', () => {
     });
     const adapter = createGeminiAdapter({ apiKey: 'k', models: ['a', 'b'], client: c });
 
-    await expect(collect(adapter.streamReply(request))).rejects.toMatchObject({ code: 'not-configured' });
+    await expect(collect(adapter.streamReply(request))).rejects.toMatchObject({
+      code: 'not-configured',
+    });
     expect(generateContentStream).toHaveBeenCalledTimes(1);
   });
 

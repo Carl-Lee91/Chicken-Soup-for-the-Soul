@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 3100;
+const PORT = 3217; // 다른 프로젝트가 흔히 쓰는 3000 · 3100 과 겹치지 않게
 const CI = !!process.env.CI;
 
 // 확인 기기 — CLAUDE.md 「지원 기기」 표와 같게 유지한다. 모두 Chromium 에뮬레이션이다(실기기 결과를 대신하지 않는다).
@@ -62,6 +62,8 @@ export default defineConfig({
     command: `pnpm build && pnpm start --port ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !CI,
+    // 실제 AI 를 부르지 않는다 — 고정 답을 흘려보내는 가짜 어댑터(shared/api/fakeAi.ts)
+    env: { E2E_FAKE_AI: '1' },
     timeout: 180_000,
   },
 });

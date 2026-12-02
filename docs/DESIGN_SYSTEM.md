@@ -149,23 +149,23 @@ Dark 는 기기 설정(`prefers-color-scheme: dark`)을 따른다.
 
 🔴 `rounded-sm` 등은 Tailwind 기본값(0.25rem …)이 아니라 위 값으로 바뀌어 있다.
 
-## 6. 컴포넌트 (초안 — 아직 Figma · 코드 모두 없음)
+## 6. 컴포넌트
 
-PLAN 5절 화면에 필요한 부품이다. 만들면 상태를 고치고, Figma `ㄴ Components` 와 `shared/ui` 이름을 맞춘다.
+PLAN 5절 화면에 쓰는 부품이다. Figma `ㄴ Components` 의 이름과 코드 이름을 맞춘다. 새 부품은 여기에 더한다.
 
-| 부품              | 쓰는 화면       | 내용                                                         | Figma | 코드 |
-| ----------------- | --------------- | ------------------------------------------------------------ | ----- | ---- |
-| `Button`          | 전체            | `Primary`(Moon Shot) · `Ink`(가장 강한 행동) · `Ghost`, 알약 | 예정  | 예정 |
-| `IconButton`      | CHT             | 보내기 · 멈춤 · 뒤로. 44px                                   | 예정  | 예정 |
-| `UserBubble`      | CHT-02          | 내 말풍선. `brand/primary` 바탕, 오른쪽, `radius/xl`         | 예정  | 예정 |
-| `AnswerBlock`     | CHT-02          | AI 답변. 말풍선 없는 본문 + 세이지 AI 표시                   | 예정  | 예정 |
-| `QuoteBlock`      | CHT-02          | 철학 인용. `accent/soft` 바탕 + `Type/Quote`                 | 예정  | 예정 |
-| `Composer`        | CHT             | 알약 입력창 + 보내기, 글자 수, 키보드 위 고정                | 예정  | 예정 |
-| `SuggestionChip`  | CHT-01          | 예시 고민 칩                                                 | 예정  | 예정 |
-| `TypingIndicator` | CHT-02          | 답을 쓰는 중 표시(`prefers-reduced-motion` 이면 멈춘 점)     | 예정  | 예정 |
-| `CrisisCard`      | SAF-01          | 위기 안내. `danger/soft` 바탕 + 전화 걸기 버튼               | 예정  | 예정 |
-| `Notice`          | ONB-01 · CHT-03 | 이용 안내 · 오류 안내(`role="status"` / `role="alert"`)      | 예정  | 예정 |
-| `TopBar`          | CHT · INF       | 제목 · 뒤로 · 서비스 안내                                    | 예정  | 예정 |
+| 부품              | 쓰는 화면       | 내용                                                                               | Figma | 코드                               |
+| ----------------- | --------------- | ---------------------------------------------------------------------------------- | ----- | ---------------------------------- |
+| `Button`          | 전체            | `Primary`(Moon Shot) · `Ink`(가장 강한 행동) · `Ghost` · `Danger`(위기 전화), 알약 | 있음  | `shared/ui/Button`(`ButtonLink`)   |
+| `IconButton`      | CHT             | 보내기 · 멈춤 · 뒤로. 44px                                                         | 있음  | `shared/ui/IconButton`(`IconLink`) |
+| `UserBubble`      | CHT-02          | 내 말풍선. `brand/primary` 바탕, 오른쪽, `radius/xl`                               | 있음  | `features/chat/ui/UserBubble`      |
+| `AnswerBlock`     | CHT-02          | AI 답변. 말풍선 없는 본문 + 세이지 AI 표시                                         | 있음  | `features/chat/ui/AnswerBlock`     |
+| `QuoteBlock`      | CHT-02          | 철학 인용. `accent/soft` 바탕 + `Type/Quote`                                       | 있음  | `features/chat/ui/QuoteBlock`      |
+| `Composer`        | CHT             | 알약 입력창 + 보내기, 글자 수, 키보드 위 고정                                      | 있음  | `features/chat/ui/Composer`        |
+| `SuggestionChip`  | CHT-01          | 예시 고민 칩                                                                       | 있음  | `features/chat/ui/SuggestionChip`  |
+| `TypingIndicator` | CHT-02          | 답을 쓰는 중 표시(`prefers-reduced-motion` 이면 멈춘 점)                           | 있음  | `features/chat/ui/TypingIndicator` |
+| `CrisisCard`      | SAF-01          | 위기 안내. `danger/soft` 바탕 + 전화 걸기 버튼                                     | 있음  | `features/chat/ui/CrisisCard`      |
+| `Notice`          | ONB-01 · CHT-03 | 이용 안내 · 오류 안내(`role="status"` / `role="alert"`)                            | 있음  | `shared/ui/Notice`                 |
+| `TopBar`          | CHT · INF       | 제목 · 뒤로 · 서비스 안내                                                          | 있음  | `shared/ui/TopBar`                 |
 
 ## 7. 접근성
 
@@ -183,4 +183,5 @@ PLAN 5절 화면에 필요한 부품이다. 만들면 상태를 고치고, Figma
 
 ## 변경 기록
 
+- 2026-12-02 v0.2 — Components 11종 + 아이콘 5(Figma · 코드), MVP 화면 6개
 - 2026-12-02 v0.1 — Foundation(원색 32 · 의미 색 23 · 치수 18 · 텍스트 스타일 8 · 효과 1), 커버

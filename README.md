@@ -1,7 +1,7 @@
 # 마음을 위한 김치찌개
 
 힘든 마음을 털어놓으면, 심리학과 철학으로 답해 주는 문답 채팅이다. 영어판 이름은 **Mom's Chili for the Mind**(MVP 는 한국어만).
-지금은 MVP 를 만드는 중이다.
+MVP(시작 · 대화 · 위기 안내 · 서비스 안내)가 동작한다. 화면 ID 는 Figma 「00 화면 목록」.
 
 | 문서                                                         | 내용                                    |
 | ------------------------------------------------------------ | --------------------------------------- |
@@ -31,7 +31,7 @@ pnpm dev                     # http://localhost:3000
 | `pnpm format`    | Prettier 로 정리(`format:check` 는 검사만)                          |
 | `pnpm typecheck` | 라우트 타입 생성 + TypeScript 검사                                  |
 | `pnpm test`      | Vitest(`test:watch` 는 watch 모드)                                  |
-| `pnpm test:e2e`  | Playwright — 운영 빌드를 :3100 에 띄워 기기 5종, 설치된 Chrome 사용 |
+| `pnpm test:e2e`  | Playwright — 운영 빌드를 :3217 에 띄워 기기 5종, 설치된 Chrome 사용 |
 
 ## 환경변수
 

@@ -14,11 +14,12 @@ AI 가 「내면의 기가채드」 말투로 심리학 · 철학 관점의 답�
 
 ## 지금 상태 — 남은 세팅
 
-초기 세팅(src 구조 · Prettier · FSD 경계 검사 · Vitest · Playwright · 타입 검사 · 환경변수 스키마 · Pretendard · CI)은 끝났다.
-남은 것은 아래뿐이다. 끝내면 이 목록에서 지운다. 없는 명령 · 검사를 돌렸다고 보고하지 않는다.
+초기 세팅과 MVP 화면(ONB-01 · CHT-01~03 · SAF-01 · INF-01)은 만들어졌다. 남은 것은 아래뿐이다.
+끝내면 이 목록에서 지운다. 없는 명령 · 검사를 돌렸다고 보고하지 않는다.
 
-- [ ] 기본 페이지(`src/app/page.tsx` · `public/*.svg`)를 `ONB-01` 로 바꾸면서 `globals.css` 의 임시 별칭(`--color-background` · `--color-foreground`)을 지우고 Tailwind 기본 색을 끈다(`--color-*: initial`)
-- [ ] Vercel 환경변수 `GEMINI_API_KEY`(Production · Preview) — 대화 기능을 붙일 때
+- [ ] Figma ✏️ 와이어프레임 · 📋 화면 설계서 보드(화면 · 화면 목록 · IA 는 있다)
+- [ ] 실기기 확인: iOS Safari · Android Chrome 에서 키보드 위 입력창 · safe area · 전화 걸기(tel:)
+- [ ] 출시 전: 상담 번호 재확인(PLAN 7절), 상표 검색(PLAN Q7), 요청 빈도 제한(PLAN Q5)
 
 ## 🔴 기획 기준
 
@@ -71,7 +72,7 @@ AI 가 「내면의 기가채드」 말투로 심리학 · 철학 관점의 답�
 대응표는 [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), 토큰의 코드 정본은 [src/app/globals.css](src/app/globals.css) 의 `@theme`.
 
 - 페이지 구성: 커버 · 🎨 디자인시스템(ㄴ Foundation · ㄴ Components) · 🗺 IA · ✏️ 와이어프레임 · 📋 화면 설계서(ㄴ 00 화면 목록) · 🖥 MVP 화면.
-  지금은 커버와 Foundation(변수 · 텍스트 스타일 · 그림자)만 있다. 컴포넌트 · 화면은 아직 없다.
+  지금 있는 것: 커버 · Foundation · Components(11종 + 아이콘 5) · MVP 화면 6개 · 00 화면 목록 · IA. 와이어프레임 · 설계서 보드는 아직 없다.
 - 화면은 **화면 ID** 로 부른다: `ONB` 시작 · `CHT` 대화 · `SAF` 위기 안내 · `INF` 서비스 안내.
   정본은 📋 00 화면 목록이다(그려지기 전까지는 PLAN 5절). 코드 주석 · 테스트에서도 이 ID 를 쓴다(`Figma CHT-02`).
   새 화면은 ID 를 붙여 MVP 화면에 그리고, 화면 목록 · 설계서 · 와이어프레임 · IA 도 같이 고친다.
@@ -235,6 +236,8 @@ features/<name>/
 - 테스트 파일은 **대상 코드와 같은 슬라이스 안에 둔다(co-locate).**
 - 🔴 async Server Component 는 jsdom 으로 렌더되지 않는다. 로직을 순수 함수로 빼서 테스트하고 렌더 결과는 e2e 로 본다.
 - 🔴 실제 AI API 를 부르는 테스트는 만들지 않는다(비용 · 무료 한도 · 결과가 매번 다름).
+- e2e 의 앱 알림은 `appAlert(page)`(`<main>` 안)로 찾는다. Next.js 의 경로 안내 요소도 `role="alert"` 다.
+- e2e 는 가짜 AI(`E2E_FAKE_AI=1`, `shared/api/fakeAi.ts`)로 돈다. 사용자 글의 `[e2e:429]` · `[e2e:blocked]` · `[e2e:model-crisis]` 로 오류 · 차단 · 모델 위기 표시를 흉내 낸다.
 - e2e 도우미 이름은 `use` 로 시작하지 않는다(React 훅 규칙 린트에 걸린다).
 - e2e 는 Chromium 에뮬레이션이다. iOS Safari · Android Chrome 실기기 결과를 대신하지 않는다 — 보고할 때 구분한다.
 
@@ -256,7 +259,7 @@ pnpm lint        # ESLint + FSD 경계 검사
 pnpm format      # Prettier 로 정리(format:check 는 검사만)
 pnpm test        # Vitest 1회 실행
 pnpm test:watch  # watch 모드
-pnpm test:e2e    # Playwright — 운영 빌드를 :3100 에 띄워 기기 5종(설치된 Chrome 사용)
+pnpm test:e2e    # Playwright — 운영 빌드를 :3217 에 띄워 기기 5종(설치된 Chrome 사용)
 pnpm typecheck   # next typegen(라우트 타입) + tsc --noEmit
 ```
 

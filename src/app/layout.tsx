@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Noto_Serif_KR } from 'next/font/google';
 
 import { APP } from '@/shared/config';
@@ -13,8 +13,20 @@ const notoSerifKr = Noto_Serif_KR({
 });
 
 export const metadata: Metadata = {
-  title: APP.name,
+  title: { default: APP.name, template: `%s · ${APP.name}` },
   description: APP.description,
+};
+
+// 노치까지 그리고(safe area 유틸리티로 피한다), 가상 키보드가 뜨면 화면을 줄여 입력창이 키보드 위에 붙게 한다.
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  interactiveWidget: 'resizes-content',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: APP.themeColor.light },
+    { media: '(prefers-color-scheme: dark)', color: APP.themeColor.dark },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

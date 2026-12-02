@@ -1,26 +1,174 @@
 @import "tailwindcss";
 
+/*
+ * 디자인 토큰 — Figma 「Chicken Soup · 심리·철학 문답 채팅 MVP」(SJDM9eO7q09pGLoqLE8z9U) 변수와 1:1.
+ * 이름 규칙 · 대응표 · 대비: docs/DESIGN_SYSTEM.md. 바꿀 때는 Figma → 이 파일 → 문서 순서로.
+ */
+
+/* Figma Primitives — 화면에서 직접 쓰지 않는다(유틸리티 없음) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --moonshot-50: #f7f6f3;
+  --moonshot-100: #efede8;
+  --moonshot-200: #e3dfd8;
+  --moonshot-300: #d4cfc7; /* Valspar Moon Shot 8005-2B — 프라이머리 */
+  --moonshot-400: #b9b3a9;
+  --moonshot-500: #908a81;
+  --moonshot-600: #736e67;
+  --moonshot-700: #5b5751;
+  --moonshot-800: #3e3b37;
+  --moonshot-900: #252321;
+
+  --sage-50: #f2f3ee;
+  --sage-100: #e4e6dc;
+  --sage-200: #cdd0c0;
+  --sage-300: #b8bca9;
+  --sage-400: #a3a794; /* Dulux Soulful Sage 참고값 — 세컨더리 */
+  --sage-500: #868b76;
+  --sage-600: #6b705c;
+  --sage-700: #535746;
+  --sage-800: #3b3e32;
+  --sage-900: #262820;
+
+  --night-950: #121410;
+  --night-900: #161814;
+  --night-800: #1f221c;
+  --night-700: #282c25;
+  --night-600: #353a31;
+
+  --clay-50: #fbeeea;
+  --clay-200: #f0a898;
+  --clay-300: #e58a76;
+  --clay-500: #b5462f;
+  --clay-700: #8f3523;
+  --clay-900: #3a211c;
+
+  --base-white: #ffffff;
+
+  color-scheme: light dark;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Figma Color · Light (Dark 는 아래 미디어 쿼리) + Dimension · 텍스트 스타일 · 효과 스타일 */
+@theme static {
+  --color-surface-canvas: var(--moonshot-50);
+  --color-surface-base: var(--base-white);
+  --color-surface-subtle: var(--moonshot-100);
+
+  --color-brand-primary: var(--moonshot-300);
+  --color-brand-primary-pressed: var(--moonshot-400);
+  --color-brand-primary-soft: var(--moonshot-200);
+  --color-brand-on-primary: var(--sage-900);
+  --color-brand-on-primary-muted: var(--moonshot-700);
+
+  --color-accent-default: var(--sage-700);
+  --color-accent-soft: var(--sage-100);
+
+  --color-ink-default: var(--sage-900);
+  --color-ink-pressed: var(--sage-800);
+  --color-ink-on-ink: var(--moonshot-50);
+
+  --color-fg-primary: var(--sage-900);
+  --color-fg-secondary: var(--moonshot-700);
+  --color-fg-tertiary: var(--moonshot-600);
+
+  --color-line-default: var(--moonshot-200);
+  --color-line-strong: var(--moonshot-500);
+  --color-line-focus: var(--sage-600);
+
+  --color-danger-default: var(--clay-500);
+  --color-danger-soft: var(--clay-50);
+  --color-danger-fg: var(--clay-700);
+  --color-danger-on-default: var(--base-white);
+
+  /* 임시: 기본 페이지(app/page.tsx)가 쓰는 별칭. 기본 페이지를 걷어낼 때 지우고 --color-*: initial 로 기본 색을 끈다. */
+  --color-background: var(--color-surface-canvas);
+  --color-foreground: var(--color-fg-primary);
+
+  /* 글꼴 — Pretendard 파일은 아직 없다(CLAUDE.md 체크리스트). 그 전까지 설치된 글꼴 → 시스템 한글 글꼴 */
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
+  --font-serif: var(--font-noto-serif-kr), "Noto Serif KR", serif;
+
+  /* Figma Dimension — space/* 는 Tailwind 기본 단위(--spacing: 4px)를 그대로 쓴다 */
+  --spacing-gutter: 1.25rem; /* space/gutter 20px */
+  --radius-sm: 0.5rem; /* 8px */
+  --radius-md: 0.75rem; /* 12px */
+  --radius-lg: 1rem; /* 16px */
+  --radius-xl: 1.5rem; /* 24px */
+  --radius-full: 9999px;
+  --container-content: 40rem; /* size/content 640px */
+
+  /* Figma 텍스트 스타일 Type/* — 세리프 스타일은 font-serif 를 함께 붙인다 */
+  --text-display: 1.75rem; /* 28 */
+  --text-display--line-height: 2.375rem; /* 38 */
+  --text-display--letter-spacing: -0.01em;
+  --text-display--font-weight: 600;
+  --text-title-1: 1.375rem; /* 22 */
+  --text-title-1--line-height: 1.875rem; /* 30 */
+  --text-title-1--letter-spacing: -0.01em;
+  --text-title-1--font-weight: 700;
+  --text-title-2: 1.125rem; /* 18 */
+  --text-title-2--line-height: 1.625rem; /* 26 */
+  --text-title-2--letter-spacing: -0.005em;
+  --text-title-2--font-weight: 600;
+  --text-body-1: 1rem; /* 16 */
+  --text-body-1--line-height: 1.625rem; /* 26 */
+  --text-body-1--font-weight: 400;
+  --text-body-2: 0.875rem; /* 14 */
+  --text-body-2--line-height: 1.375rem; /* 22 */
+  --text-body-2--font-weight: 400;
+  --text-label: 0.9375rem; /* 15 */
+  --text-label--line-height: 1.25rem; /* 20 */
+  --text-label--font-weight: 600;
+  --text-caption: 0.75rem; /* 12 */
+  --text-caption--line-height: 1rem; /* 16 */
+  --text-caption--font-weight: 500;
+  --text-quote: 1.0625rem; /* 17 */
+  --text-quote--line-height: 1.75rem; /* 28 */
+  --text-quote--font-weight: 400;
+
+  /* Figma 효과 스타일 Elevation/Card */
+  --shadow-card: 0 1px 2px rgb(38 40 32 / 0.06), 0 8px 24px rgb(38 40 32 / 0.06);
 }
 
+/* Figma Color · Dark */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --color-surface-canvas: var(--night-900);
+    --color-surface-base: var(--night-800);
+    --color-surface-subtle: var(--night-700);
+
+    --color-brand-primary: var(--moonshot-300);
+    --color-brand-primary-pressed: var(--moonshot-200);
+    --color-brand-primary-soft: var(--moonshot-800);
+    --color-brand-on-primary: var(--sage-900);
+    --color-brand-on-primary-muted: var(--moonshot-700);
+
+    --color-accent-default: var(--sage-300);
+    --color-accent-soft: var(--sage-800);
+
+    --color-ink-default: var(--moonshot-50);
+    --color-ink-pressed: var(--moonshot-200);
+    --color-ink-on-ink: var(--sage-900);
+
+    --color-fg-primary: var(--moonshot-100);
+    --color-fg-secondary: var(--moonshot-400);
+    --color-fg-tertiary: var(--moonshot-500);
+
+    --color-line-default: var(--night-600);
+    --color-line-strong: var(--moonshot-600);
+    --color-line-focus: var(--sage-300);
+
+    --color-danger-default: var(--clay-300);
+    --color-danger-soft: var(--clay-900);
+    --color-danger-fg: var(--clay-200);
+    --color-danger-on-default: var(--sage-900);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  body {
+    background: var(--color-surface-canvas);
+    color: var(--color-fg-primary);
+    font-family: var(--font-sans);
+  }
 }

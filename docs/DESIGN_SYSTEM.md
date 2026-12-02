@@ -1,6 +1,6 @@
 # 디자인 시스템
 
-> **기준은 Figma** — [Chicken Soup · 심리·철학 문답 채팅 MVP](https://www.figma.com/design/SJDM9eO7q09pGLoqLE8z9U)
+> **기준은 Figma** — [마음을 위한 김치찌개 · MVP](https://www.figma.com/design/SJDM9eO7q09pGLoqLE8z9U)
 > (파일 키 `SJDM9eO7q09pGLoqLE8z9U`, 페이지 `ㄴ Foundation`).
 > **코드 정본은 [app/globals.css](../app/globals.css) 의 `@theme`** 다. 이 문서는 둘의 대응표다.
 > 값을 바꿀 때는 8장의 순서를 따른다.

@@ -7,7 +7,7 @@
 > 이 Next.js 는 학습 데이터와 다를 수 있으니, 확실하지 않으면 `node_modules/next/dist/docs/` 의
 > 해당 가이드를 먼저 읽는다.
 
-심리·철학 문답 채팅(가칭 「Chicken Soup」)의 웹이다. 사용자가 힘든 일 · 사연을 채팅으로 털어놓으면,
+「**마음을 위한 김치찌개**」(영어판 이름 Mom's Chili for the Mind — MVP 는 한국어만)의 웹이다. 사용자가 힘든 일 · 사연을 채팅으로 털어놓으면,
 AI 가 「내면의 기가채드」 말투로 심리학 · 철학 관점의 답을 준다. 지금 범위는 **MVP**: 시작 → 대화 → 위기 안내.
 
 스택: Next.js 16.4(App Router · Turbopack) · React 19.3 · TypeScript 5.9 · Tailwind CSS 4 · pnpm · Vercel · Gemini API(무료 등급).
@@ -73,7 +73,7 @@ AI 가 「내면의 기가채드」 말투로 심리학 · 철학 관점의 답�
 
 ## 🔴 디자인 — Figma 가 기준이다
 
-디자인 기준은 Figma 파일 [Chicken Soup · 심리·철학 문답 채팅 MVP](https://www.figma.com/design/SJDM9eO7q09pGLoqLE8z9U) 다
+디자인 기준은 Figma 파일 [마음을 위한 김치찌개 · MVP](https://www.figma.com/design/SJDM9eO7q09pGLoqLE8z9U) 다
 (파일 키 `SJDM9eO7q09pGLoqLE8z9U`). **디자인 시스템과 화면은 Figma 를 따르고, 코드를 Figma 에 맞춘다.**
 대응표는 [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md), 토큰의 코드 정본은 [app/globals.css](app/globals.css) 의 `@theme`
 (`src/` 로 옮긴 뒤에는 `src/app/globals.css`).

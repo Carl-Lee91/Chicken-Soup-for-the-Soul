@@ -12,6 +12,7 @@ describe('SYSTEM_PROMPT', () => {
     expect(SYSTEM_PROMPT).toContain('STOP 띵킹');
     expect(SYSTEM_PROMPT).toContain('욕설');
     expect(SYSTEM_PROMPT).toContain('지어낸 인용');
+    expect(SYSTEM_PROMPT).toContain('이름을 지어내지 말고');
   });
 
   it('위기 표시와 상담 번호(entities/safety 상수)를 담는다', () => {

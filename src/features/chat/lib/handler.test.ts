@@ -119,6 +119,30 @@ describe('createChatHandler', () => {
     expect(createAdapter).not.toHaveBeenCalled();
   });
 
+  it('화면이 연결을 끊으면 AI 호출도 멈추고, 오류로 남기지 않는다', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    let sawAbort = false;
+    const a: AiAdapter = {
+      async *streamReply({ signal }) {
+        yield '첫 조각';
+        await new Promise<void>((resolve) => {
+          signal?.addEventListener('abort', () => resolve());
+          setTimeout(resolve, 200);
+        });
+        sawAbort = Boolean(signal?.aborted);
+        if (sawAbort) throw new DOMException('aborted', 'AbortError');
+        yield '보내지 않는 조각';
+      },
+    };
+    const res = await handlerWith(a)(post(ask('안녕')));
+    const reader = res.body!.getReader();
+    await reader.read();
+    await reader.cancel();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(sawAbort).toBe(true);
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+
   describe('요청 검증(서버에서도 한다)', () => {
     const turns = (n: number) =>
       Array.from({ length: n * 2 - 1 }, (_, i) => ({

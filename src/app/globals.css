@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /*
  * 디자인 토큰 — Figma 「마음을 위한 김치찌개 · MVP」(SJDM9eO7q09pGLoqLE8z9U) 변수와 1:1.
@@ -84,9 +84,10 @@
   --color-foreground: var(--color-fg-primary);
 
   /* 글꼴 — Pretendard 파일은 아직 없다(CLAUDE.md 체크리스트). 그 전까지 설치된 글꼴 → 시스템 한글 글꼴 */
-  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR",
-    "Malgun Gothic", sans-serif;
-  --font-serif: var(--font-noto-serif-kr), "Noto Serif KR", serif;
+  --font-sans:
+    'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
+    'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-serif: var(--font-noto-serif-kr), 'Noto Serif KR', serif;
 
   /* Figma Dimension — space/* 는 Tailwind 기본 단위(--spacing: 4px)를 그대로 쓴다 */
   --spacing-gutter: 1.25rem; /* space/gutter 20px */

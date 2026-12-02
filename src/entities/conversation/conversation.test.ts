@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { MAX_INPUT_LENGTH, MAX_TURNS, countTurns, inputLength, validateInput } from './conversation';
+import {
+  MAX_INPUT_LENGTH,
+  MAX_TURNS,
+  countTurns,
+  inputLength,
+  validateInput,
+} from './conversation';
 import type { ChatMessage } from './conversation';
 
 const user = (text: string): ChatMessage => ({ id: text, role: 'user', text });
@@ -17,7 +23,10 @@ describe('validateInput', () => {
 
   it(`${MAX_INPUT_LENGTH}자까지 보낼 수 있다`, () => {
     expect(validateInput('가'.repeat(MAX_INPUT_LENGTH)).ok).toBe(true);
-    expect(validateInput('가'.repeat(MAX_INPUT_LENGTH + 1))).toEqual({ ok: false, reason: 'too-long' });
+    expect(validateInput('가'.repeat(MAX_INPUT_LENGTH + 1))).toEqual({
+      ok: false,
+      reason: 'too-long',
+    });
   });
 
   it('이모지는 한 글자로 센다', () => {

@@ -77,16 +77,27 @@ export function createChatHandler({ getAiConfig, createAdapter }: Deps) {
 
     const config = getAiConfig();
     const encoder = new TextEncoder();
+    // 화면이 멈추거나(연결을 끊거나) 요청이 끊기면 AI 호출도 멈춘다.
+    const abort = new AbortController();
+    request.signal.addEventListener('abort', () => abort.abort(), { once: true });
 
     const stream = new ReadableStream<Uint8Array>({
       async start(controller) {
-        const send = (event: ChatStreamEvent) =>
-          controller.enqueue(encoder.encode(encodeEvent(event)));
+        const send = (event: ChatStreamEvent) => {
+          if (!abort.signal.aborted) controller.enqueue(encoder.encode(encodeEvent(event)));
+        };
+        const close = () => {
+          try {
+            controller.close();
+          } catch {
+            // 이미 닫혔다(화면이 끊음)
+          }
+        };
         send({ type: 'meta', crisis: keywordCrisis });
 
         if (config.status === 'missing') {
           send({ type: 'error', code: 'not-configured' });
-          controller.close();
+          close();
           return;
         }
 
@@ -97,8 +108,9 @@ export function createChatHandler({ getAiConfig, createAdapter }: Deps) {
           for await (const piece of adapter.streamReply({
             system: SYSTEM_PROMPT,
             turns,
-            signal: request.signal,
+            signal: abort.signal,
           })) {
+            if (abort.signal.aborted) break;
             const out = filter.push(piece);
             if (out.crisis && !crisis) {
               crisis = true;
@@ -111,8 +123,8 @@ export function createChatHandler({ getAiConfig, createAdapter }: Deps) {
           send({ type: 'done' });
         } catch (error) {
           const { code } = toAiError(error);
-          if (code === 'aborted') {
-            // 사용자가 멈췄다 — 더 보낼 것이 없다.
+          if (abort.signal.aborted || code === 'aborted') {
+            // 화면이 멈췄다 — 더 보낼 것이 없다.
           } else if (code === 'blocked' && crisis) {
             send({ type: 'delta', text: CRISIS_FALLBACK_REPLY });
             send({ type: 'done' });
@@ -121,7 +133,10 @@ export function createChatHandler({ getAiConfig, createAdapter }: Deps) {
             send({ type: 'error', code });
           }
         }
-        controller.close();
+        close();
+      },
+      cancel() {
+        abort.abort();
       },
     });
 

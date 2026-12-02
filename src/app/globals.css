@@ -79,7 +79,7 @@
   --color-danger-fg: var(--clay-700);
   --color-danger-on-default: var(--base-white);
 
-  /* 임시: 기본 페이지(app/page.tsx)가 쓰는 별칭. 기본 페이지를 걷어낼 때 지우고 --color-*: initial 로 기본 색을 끈다. */
+  /* 임시: 기본 페이지(src/app/page.tsx)가 쓰는 별칭. 기본 페이지를 걷어낼 때 지우고 --color-*: initial 로 기본 색을 끈다. */
   --color-background: var(--color-surface-canvas);
   --color-foreground: var(--color-fg-primary);
 

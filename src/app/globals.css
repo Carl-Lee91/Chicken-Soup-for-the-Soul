@@ -51,6 +51,9 @@
 
 /* Figma Color · Light (Dark 는 아래 미디어 쿼리) + Dimension · 텍스트 스타일 · 효과 스타일 */
 @theme static {
+  /* Tailwind 기본 색을 끈다 — 색은 아래 의미 토큰(= Figma 변수)만 쓴다 */
+  --color-*: initial;
+
   --color-surface-canvas: var(--moonshot-50);
   --color-surface-base: var(--base-white);
   --color-surface-subtle: var(--moonshot-100);
@@ -80,10 +83,6 @@
   --color-danger-soft: var(--clay-50);
   --color-danger-fg: var(--clay-700);
   --color-danger-on-default: var(--base-white);
-
-  /* 임시: 기본 페이지(src/app/page.tsx)가 쓰는 별칭. 기본 페이지를 걷어낼 때 지우고 --color-*: initial 로 기본 색을 끈다. */
-  --color-background: var(--color-surface-canvas);
-  --color-foreground: var(--color-fg-primary);
 
   /* 글꼴 — UI · 본문 Pretendard Variable, 감성 제목 · 인용 Noto Serif KR */
   --font-sans:
@@ -166,6 +165,14 @@
     --color-danger-fg: var(--clay-200);
     --color-danger-on-default: var(--sage-900);
   }
+}
+
+/* 노치 · 홈 표시줄 피하기(viewport-fit=cover) */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 @layer base {

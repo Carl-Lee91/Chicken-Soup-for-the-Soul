@@ -23,4 +23,16 @@ describe('readAiConfig', () => {
     expect(readAiConfig({ GEMINI_API_KEY: '' })).toEqual(missing);
     expect(readAiConfig({ GEMINI_API_KEY: '   ' })).toEqual(missing);
   });
+
+  it('E2E_FAKE_AI=1 이면 가짜 모드다(e2e 전용)', () => {
+    expect(readAiConfig({ E2E_FAKE_AI: '1' })).toEqual({ status: 'fake' });
+    expect(readAiConfig({ E2E_FAKE_AI: '1', GEMINI_API_KEY: 'k' })).toEqual({ status: 'fake' });
+  });
+
+  it('Vercel 에서는 가짜 모드를 무시한다', () => {
+    expect(readAiConfig({ E2E_FAKE_AI: '1', VERCEL: '1', GEMINI_API_KEY: 'k' })).toEqual({
+      status: 'ready',
+      apiKey: 'k',
+    });
+  });
 });
